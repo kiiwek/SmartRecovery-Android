@@ -1,5 +1,10 @@
-# Smart Recovery Android – Nhóm 11
-Mở thư mục này bằng Android Studio (JDK 17, Android SDK 35, Gradle 8.9). Nếu IDE hỏi Gradle distribution, chọn 8.9. Chờ Gradle Sync. Build > Build APK(s) hoặc Run trên điện thoại Android qua USB debugging. APK debug thường ở app/build/outputs/apk/debug/app-debug.apk. Không có APK dựng sẵn trong ZIP.
-Bật Bluetooth, cấp quyền Nearby devices (Android 12+) hoặc vị trí và bật dịch vụ vị trí (Android 6–11). Bấm Bắt đầu quét BLE. Không cần pair, Internet, BAT hoặc thay firmware. App chỉ quét khi mở.
-Firmware đối chiếu: app.c, publish(), company ID FFFF, tên GROUP11_SEMINAR trong scan response, ASCII `082 | 098 | 32.25`, giá trị thiếu `--- | --- | --.--`. App bỏ company ID theo API Android, không giải mã BCD. Nếu tên và data đến riêng, app ghi nhớ địa chỉ từ tên rồi nhận data ở các gói tiếp theo.
-Test: không đặt tay (BPM/SpO2 --), đặt tay đến khi LCD có số, đối chiếu app/LCD, rút USB và chờ 6 giây, cắm lại và kiểm tra tự nhận. Không có dữ liệu giả. Chưa build Android hoặc test điện thoại thật trong môi trường tạo file.
+# Smart Recovery Android 1.3 • Đồ án Câu 1
+Dùng với SmartRecovery_Nhom11_DoAnCau1(1).zip, giữ nguyên firmware. App chỉ nghe quảng bá, không cần ghép đôi.
+
+Repo Android cũ có sẵn workflow: giải nén, kéo thư mục app vào gốc repo (ngang hàng settings.gradle), commit. Nếu dùng repo mới, đưa toàn bộ nội dung gồm .github/workflows/build.yml lên gốc repo.
+
+Mở Actions → Build Android APK → lần chạy mới nhất → Artifacts → SmartRecovery-APK. Giải nén và cài app-debug.apk. Nếu chữ ký debug khác, gỡ bản cũ trước khi cài (mất dữ liệu cục bộ của app cũ).
+
+Bật Bluetooth, cấp quyền Thiết bị ở gần. Android 6–11 cần bật Vị trí và cấp quyền vị trí. Mở app, bấm Bắt đầu quét BLE, giữ màn hình mở. App tự chọn GROUP11_SEMINAR khi có gói hợp lệ. Chạm một thiết bị trong danh sách để chọn thủ công. Đối chiếu số đo với OLED.
+
+Manufacturer 0xFFFF, 6 byte BCD. 00 75 01 00 36 50 tương ứng 75 BPM, 100%, 36.50 °C. FF FF là chưa có số đo. Dữ liệu chỉ dùng cho demo.
